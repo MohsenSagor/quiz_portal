@@ -1,0 +1,15 @@
+{% extends 'App_quiz/base.html' %}
+
+{% block title %}Result | Quiz Portal{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Result</h1>
+    <h2>{{ result.quiz.title }}</h2>
+    <p>Score: <strong>{{ result.score }}/{{ result.total_questions }}</strong></p>
+    <p>Percentage: <strong>{{ result.percentage }}%</strong></p>
+    <p>Your position: <strong>{{ position }}</strong></p>
+    <a class="btn" href="{% url 'dashboard' %}">Back to Dashboard</a>
+    <a class="btn secondary" href="{% url 'leaderboard' result.quiz.id %}">View Leaderboard</a>
+</section>
+{% endblock %}

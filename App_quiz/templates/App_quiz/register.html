@@ -1,0 +1,33 @@
+{% extends 'App_quiz/base.html' %}
+
+{% block title %}Registration | Quiz Portal{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Participant Registration</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ user_form.non_field_errors }}
+        {{ participant_form.non_field_errors }}
+        <div class="grid">
+            <div>
+                <h3>Account</h3>
+                {% for field in user_form %}
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field.errors }}
+                    {{ field }}
+                {% endfor %}
+            </div>
+            <div>
+                <h3>Participant Information</h3>
+                {% for field in participant_form %}
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field.errors }}
+                    {{ field }}
+                {% endfor %}
+            </div>
+        </div>
+        <p><button class="btn" type="submit">Register</button></p>
+    </form>
+</section>
+{% endblock %}

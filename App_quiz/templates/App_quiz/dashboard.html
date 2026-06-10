@@ -1,0 +1,53 @@
+{% extends 'App_quiz/base.html' %}
+
+{% block title %}Dashboard | Quiz Portal{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Welcome, {{ participant.name }}</h1>
+    <p>{{ participant.student_class }} | {{ participant.institution }}</p>
+</section>
+
+<section class="panel">
+    <h2>Available Quizzes</h2>
+    <div class="grid">
+        {% for quiz in quizzes %}
+            <article class="panel">
+                <h3>{{ quiz.title }}</h3>
+                <p>{{ quiz.description|default:'No description added.' }}</p>
+                <p>{{ quiz.questions.count }} question{{ quiz.questions.count|pluralize }}</p>
+                <a class="btn" href="{% url 'take_quiz' quiz.id %}">Participate</a>
+                <a class="btn secondary" href="{% url 'leaderboard' quiz.id %}">Leaderboard</a>
+            </article>
+        {% empty %}
+            <p>No quiz has been created yet. Add one from the admin panel.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Your Recent Scores</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Quiz</th>
+                <th>Score</th>
+                <th>Percentage</th>
+                <th>Submitted</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for result in latest_results %}
+                <tr>
+                    <td>{{ result.quiz.title }}</td>
+                    <td>{{ result.score }}/{{ result.total_questions }}</td>
+                    <td>{{ result.percentage }}%</td>
+                    <td>{{ result.submitted_at|date:'M d, Y H:i' }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4">You have not participated in any quiz yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

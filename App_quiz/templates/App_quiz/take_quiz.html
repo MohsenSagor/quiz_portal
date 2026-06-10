@@ -1,0 +1,31 @@
+{% extends 'App_quiz/base.html' %}
+
+{% block title %}{{ quiz.title }} | Quiz Portal{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>{{ quiz.title }}</h1>
+    <p>{{ quiz.description }}</p>
+    <form method="post">
+        {% csrf_token %}
+        {% for item in randomized_questions %}
+            <div class="question">
+                <h3>{{ forloop.counter }}. {{ item.question.question }}</h3>
+                {% for option in item.options %}
+                    <label class="option">
+                        <input type="radio" name="question_{{ item.question.id }}" value="{{ option.id }}" required>
+                        <span>{{ option.option }}</span>
+                    </label>
+                {% empty %}
+                    <p>No options added for this question.</p>
+                {% endfor %}
+            </div>
+        {% empty %}
+            <p>No questions have been added to this quiz.</p>
+        {% endfor %}
+        {% if randomized_questions %}
+            <button class="btn" type="submit">Submit Quiz</button>
+        {% endif %}
+    </form>
+</section>
+{% endblock %}
